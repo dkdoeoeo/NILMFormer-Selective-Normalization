@@ -3,6 +3,7 @@
 # @copyright : ©2025 EDF
 # @author : Adrien Petralia
 # @description : NILMFormer - Data preprocessing
+# Modified for the 2026 Data Mining final project: UKDALE dishwasher label correction.
 #
 #################################################################################################################
 
@@ -628,6 +629,15 @@ class UKDALE_DataBuilder(object):
         house_label = pd.read_csv(path_house + "labels.dat", sep=" ", header=None)
         house_label.columns = ["id", "appliance_name"]
 
+        # Fix UKDALE appliance naming inconsistencies
+        house_label["appliance_name"] = (
+            house_label["appliance_name"]
+            .str.strip()
+            .replace({
+                "dish_washer": "dishwasher"
+            })
+        )
+        
         # Load aggregate load curve and resample to lowest sampling rate
         house_data = pd.read_csv(path_house + "channel_1.dat", sep=" ", header=None)
         house_data.columns = ["time", "aggregate"]

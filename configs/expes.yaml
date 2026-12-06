@@ -1,5 +1,5 @@
 data_path: !!str data/
-result_path: !!str result/
+result_path: !!str result_dishwasher_fixed_noinputnorm/
 dataset: !!str UKDALE
 name_model: !!str NILMFormer
 sampling_rate: !!str 1min
@@ -12,9 +12,9 @@ list_exo_variables:
 power_scaling_type: !!str MaxScaling
 appliance_scaling_type: !!str SameAsPower
 batch_size: !!int 64
-epochs: !!int 3
-p_es: !!int 5
-p_rlr: !!int 3
+epochs: !!int 50
+p_es: !!int 10
+p_rlr: !!int 5
 n_warmup_epochs: !!int 0
 device: !!str cuda
 all_gpu: false

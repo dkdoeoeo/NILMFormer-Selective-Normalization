@@ -1,16 +1,85 @@
+# =========================
 # Python-generated files
+# =========================
 __pycache__/
 *.py[oc]
 build/
 dist/
 wheels/
 *.egg-info
+.pytest_cache/
 
+# =========================
 # Virtual environments
-.venv
+# =========================
+.venv/
+venv/
+env/
 
-# Data and results folder
+# =========================
+# Raw datasets
+# =========================
+/data/**
+
+# Keep original dataset documentation
+!/data/UKDALE/
+!/data/UKDALE/README.MD
+
+!/data/REFIT/
+!/data/REFIT/README.MD
+!/data/REFIT/RAW_DATA_CLEAN/
+!/data/REFIT/RAW_DATA_CLEAN/HOUSES_Labels
+
+*.dat
+
+# =========================
+# Training results and checkpoints
+# =========================
+/result/
+/result_*/
+
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+*.log
+wandb/
+lightning_logs/
+
+# =========================
+# CSV files
+# =========================
+*.csv
+
+# Keep original paper results
+!/results/AllResults.csv
+
+# Keep our model evaluation results
+!/nilmformer_metrics_by_seed.csv
+!/nilmformer_metrics_summary.csv
+
+# Keep our EDA results
+!/eda_results/**/*.csv
+
+# Exclude timestamped event-level records
+/eda_results/**/activation_runs.csv
+
+# =========================
+# Other local files
+# =========================
 example/
 *.ipynb
-*.csv
-*.dat
+
+/repo_inventory.py
+/新增 Microsoft Excel 工作表.xlsx
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local credentials
+.env
+.env.*
+!.env.example

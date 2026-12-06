@@ -3,6 +3,7 @@
 # @copyright : ©2025 EDF
 # @author : Adrien Petralia
 # @description : NILMFormer - NILMFormer Model Architecture
+# Modified for the 2026 Data Mining final project: input z-normalization ablation.
 #
 #################################################################################################################
 
@@ -112,7 +113,7 @@ class NILMFormer(nn.Module):
             torch.var(x, dim=-1, keepdim=True, unbiased=False) + 1e-6
         ).detach()
 
-        x = (x - inst_mean) / inst_std  # shape still (B, 1, L)
+        #x = (x - inst_mean) / inst_std  # shape still (B, 1, L)
 
         # === Embedding === #
         # 1) Dilated Conv block

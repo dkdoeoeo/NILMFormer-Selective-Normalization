@@ -1,0 +1,6 @@
+﻿appliance,local_label,matching_channels,n_matching_channels
+Fridge,fridge,14,1
+Microwave,microwave,15,1
+Kettle,kettle,8,1
+WashingMachine,washing_machine,12,1
+Dishwasher,dishwasher,13,1

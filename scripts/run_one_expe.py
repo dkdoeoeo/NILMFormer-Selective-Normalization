@@ -3,6 +3,7 @@
 # @copyright : ©2025 EDF
 # @author : Adrien Petralia
 # @description : NILMFormer - Experiments
+# Modified for the 2026 Data Mining final project: experimental settings and reproducibility.
 #
 #################################################################################################################
 
@@ -10,6 +11,8 @@ import argparse
 import yaml
 import logging
 import numpy as np
+import random
+import torch
 
 from omegaconf import OmegaConf
 
@@ -27,6 +30,15 @@ from src.helpers.expes import launch_models_training
 
 def launch_one_experiment(expes_config: OmegaConf):
     np.random.seed(seed=expes_config.seed)
+
+    random.seed(expes_config.seed)
+    torch.manual_seed(expes_config.seed)
+
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(expes_config.seed)
+
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
 
     logging.info("Process data ...")
     if expes_config.dataset == "UKDALE":

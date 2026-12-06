@@ -1,0 +1,6 @@
+﻿appliance,house,local_label,matching_channels,n_matching_channels,status,n_valid_windows,threshold_w
+Fridge,2,fridge,14,1,ok,1344,50.0
+Microwave,2,microwave,15,1,ok,1344,200.0
+Kettle,2,kettle,8,1,ok,1669,2000.0
+WashingMachine,2,washing_machine,12,1,ok,1342,20.0
+Dishwasher,2,dishwasher,13,1,ok,1345,10.0
